@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Văn Tú - Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --bg2: #161b22;
+      --bg3: #21262d;
+      --accent: #58a6ff;
+      --accent2: #7ee787;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --card-shadow: 0 4px 24px rgba(0,0,0,.5);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(13,17,23,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .03em;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 6rem;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(88,166,255,.12);
+      border: 1px solid rgba(88,166,255,.3);
+      border-radius: 999px;
+      padding: .3rem 1rem;
+      font-size: .85rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+
+    h1.hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      animation: fadeUp .7s ease .1s both;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      animation: fadeUp .7s ease .2s both;
+    }
+    .hero-cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp .7s ease .3s both;
+    }
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.8rem;
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(88,166,255,.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover { background: rgba(88,166,255,.1); transform: translateY(-2px); }
+
+    .hero-scroll {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      animation: fadeUp .7s ease .4s both;
+    }
+    .arrow { animation: bounceY 1.6s ease infinite; }
+    @keyframes bounceY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .avatar {
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 0 0 6px rgba(88,166,255,.15), var(--card-shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .about-info { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.2rem; }
+    .info-item { display: flex; gap: .6rem; color: var(--muted); font-size: .9rem; }
+    .info-item span:first-child { color: var(--accent); font-weight: 600; min-width: 80px; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    .section-subtitle { color: var(--muted); margin-bottom: 3rem; }
+    .section-title-wrap { text-align: center; }
+    .divider {
+      width: 56px; height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin: .8rem auto 0;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--card-shadow);
+    }
+    .skill-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .skill-name { font-weight: 600; margin-bottom: .8rem; }
+    .skill-bar {
+      height: 6px;
+      background: var(--bg3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 1.2s ease;
+      width: 0;
+    }
+    .skill-pct { font-size: .8rem; color: var(--muted); margin-top: .4rem; text-align: right; }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.4rem;
+    }
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: var(--card-shadow);
+    }
+    .project-header {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--bg3), var(--bg2));
+      font-size: 2.2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .project-title { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; }
+    .project-desc { color: var(--muted); font-size: .9rem; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .tag {
+      background: rgba(88,166,255,.12);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: .2rem .75rem;
+      font-size: .78rem;
+      border: 1px solid rgba(88,166,255,.2);
+    }
+    .project-links { display: flex; gap: .8rem; margin-top: 1.2rem; }
+    .project-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      transition: color .2s;
+    }
+    .project-link:hover { color: var(--accent); }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    .contact-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      max-width: 580px;
+      margin: 0 auto;
+      box-shadow: var(--card-shadow);
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .95rem;
+      padding: .6rem 1.2rem;
+      border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+    .contact-item:hover { background: rgba(88,166,255,.1); color: var(--text); }
+    .contact-icon { font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .85rem;
+      border-top: 1px solid var(--border);
+    }
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      #about .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+      nav { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TVT</div>
+  <ul class="nav-links">
+    <li><a href="#about">Giới thiệu</a></li>
+    <li><a href="#skills">Kỹ năng</a></li>
+    <li><a href="#projects">Dự án</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Sẵn sàng cho cơ hội mới
+  </div>
+  <h1 class="hero-title">
+    Xin chào, tôi là<br>
+    <span class="gradient-text">Trần Văn Tú</span>
+  </h1>
+  <p class="hero-sub">
+    Lập trình viên đam mê xây dựng các ứng dụng web hiện đại, sáng tạo và hiệu quả. Tôi biến ý tưởng thành những sản phẩm kỹ thuật số có giá trị thực sự.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">Xem dự án</a>
+    <a href="#contact" class="btn btn-outline">Liên hệ ngay</a>
+  </div>
+  <div class="hero-scroll">
+    <span class="arrow">↓</span>
+    Cuộn xuống để khám phá
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="avatar">👨‍💻</div>
+    </div>
+    <div class="about-text reveal">
+      <h2 class="section-title">Về tôi</h2>
+      <div class="divider" style="margin: .8rem 0 1.5rem;"></div>
+      <p>
+        Tôi là <strong>Trần Văn Tú</strong> — một lập trình viên trẻ với niềm đam mê mãnh liệt với công nghệ và phát triển phần mềm. Tôi luôn tìm tòi, học hỏi những công nghệ mới nhất để không ngừng nâng cao kỹ năng của mình.
+      </p>
+      <p>
+        Tôi thích làm việc trên các dự án web đầy thử thách, từ thiết kế giao diện người dùng đến xây dựng các API mạnh mẽ ở phía máy chủ. Mỗi dòng code là một cơ hội để tạo ra điều gì đó có ý nghĩa.
+      </p>
+      <div class="about-info">
+        <div class="info-item">
+          <span>Email:</span>
+          <span>tranvantu22092007@gmail.com</span>
+        </div>
+        <div class="info-item">
+          <span>Ngôn ngữ:</span>
+          <span>Tiếng Việt, Tiếng Anh</span>
+        </div>
+        <div class="info-item">
+          <span>Trạng thái:</span>
+          <span style="color: var(--accent2);">Đang tìm kiếm cơ hội</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-title-wrap reveal">
+    <h2 class="section-title">Kỹ năng</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle" style="margin-top:.8rem;">Những công nghệ tôi làm việc hàng ngày</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML &amp; CSS</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+      <div class="skill-pct">92%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">React.js</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+      <div class="skill-pct">78%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🟢</div>
+      <div class="skill-name">Node.js</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+      <div class="skill-pct">72%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">MySQL / MongoDB</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="68"></div></div>
+      <div class="skill-pct">68%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🐙</div>
+      <div class="skill-name">Git &amp; GitHub</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+      <div class="skill-pct">80%</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">UI/UX Design</div>
+      <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+      <div class="skill-pct">65%</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-title-wrap reveal">
+    <h2 class="section-title">Dự án nổi bật</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle" style="margin-top:.8rem;">Một số công trình tôi tự hào nhất</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-header">🛒</div>
+      <div class="project-body">
+        <div class="project-title">Cửa hàng trực tuyến</div>
+        <p class="project-desc">Ứng dụng thương mại điện tử đầy đủ chức năng với giỏ hàng, thanh toán, và quản lý sản phẩm. Xây dựng bằng React và Node.js với cơ sở dữ liệu MongoDB.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MongoDB</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">⬡ Demo</a>
+          <a href="#" class="project-link">&#x2022; GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-header">💬</div>
+      <div class="project-body">
+        <div class="project-title">Ứng dụng Chat Thời Gian Thực</div>
+        <p class="project-desc">Ứng dụng nhắn tin trực tuyến sử dụng WebSocket, hỗ trợ phòng chat nhóm, gửi ảnh, và thông báo đẩy. Thiết kế responsive cho cả web và mobile.</p>
+        <div class="project-tags">
+          <span class="tag">Socket.io</span>
+          <span class="tag">Express</span>
+          <span class="tag">CSS3</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">⬡ Demo</a>
+          <a href="#" class="project-link">&#x2022; GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-header">📊</div>
+      <div class="project-body">
+        <div class="project-title">Hệ thống Quản lý Học Sinh</div>
+        <p class="project-desc">Nền tảng quản lý thông tin học sinh, điểm số, thời khoá biểu và thống kê dành cho trường học. Có phân quyền chi tiết cho giáo viên và phụ huynh.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Django</span>
+          <span class="tag">MySQL</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">⬡ Demo</a>
+          <a href="#" class="project-link">&#x2022; GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title-wrap reveal">
+    <h2 class="section-title">Liên hệ</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-card reveal">
+    <p>Bạn có dự án thú vị muốn hợp tác? Tôi luôn sẵn sàng lắng nghe và cùng nhau tạo ra những điều tuyệt vời. Hãy liên hệ với tôi!</p>
+    <a href="mailto:tranvantu22092007@gmail.com" class="btn btn-primary" style="margin-bottom:2rem; display:inline-block;">
+      Gửi email ngay
+    </a>
+    <div class="contact-links">
+      <a href="mailto:tranvantu22092007@gmail.com" class="contact-item">
+        <span class="contact-icon">✉️</span>
+        tranvantu22092007@gmail.com
+      </a>
+      <a href="https://github.com/" class="contact-item" target="_blank" rel="noopener">
+        <span class="contact-icon">🐙</span>
+        GitHub — Trần Văn Tú
+      </a>
+      <a href="https://linkedin.com/" class="contact-item" target="_blank" rel="noopener">
+        <span class="contact-icon">💼</span>
+        LinkedIn — Trần Văn Tú
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Trần Văn Tú</span>. Được xây dựng với ❤️ và ☕.</p>
+</footer>
+
+<script>
+  /* ── Intersection Observer: reveal on scroll ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        /* Animate skill bars when visible */
+        const fill = entry.target.querySelector('.skill-fill');
+        if (fill) {
+          fill.style.width = fill.dataset.width + '%';
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── Stagger children in grids ── */
+  document.querySelectorAll('.skills-grid .skill-card, .projects-grid .project-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
